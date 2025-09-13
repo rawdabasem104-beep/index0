@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garlon - تنسيق حدائق</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary-green: #447C03;
+            --light-green: #75A92E;
+            --dark-green: #2e5302;
+            --dark-gray: #333333;
+            --light-gray: #F7F8F7;
+            --text-color: #555555;
+            --orange: #FF7F50;
+            --blue: #007BFF;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: var(--text-color);
+            direction: rtl;
+        }
+
+        /* تنسيقات الأقسام */
+        .section-title {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .section-subtitle {
+            color: var(--dark-gray);
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        /* الشريط العلوي */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            direction: ltr;
+        }
+        .navbar .navbar-brand p {
+            font-size: 0.8rem;
+            line-height: 1;
+        }
+        .navbar .nav-link {
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+        .navbar .nav-link:hover {
+            color: var(--primary-green);
+        }
+        .btn-outline-success {
+            color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        .btn-outline-success:hover {
+            background-color: var(--primary-green);
+            color: #fff;
+        }
+
+        /* قسم الهيرو */
+        .hero-section {
+            background-color: var(--light-gray);
+            padding: 100px 0;
+        }
+        
+        /* قسم من نحن */
+        .about-us .about-info h2 {
+            color: var(--primary-green);
+        }
+
+        /* قسم الخدمات */
+        .service-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        /* تنسيقات قسم الأسعار */
+        .pricing-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s ease-in-out;
+            color: #fff; /* لون النص الافتراضي ليكون أبيض على الخلفية الملونة */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* طبقة شفافة لجعل النص واضحًا */
+            z-index: -1;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        .pricing-card .features li {
+            list-style: none;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .pricing-card .features li i {
+            color: #fff; /* أيقونات بيضاء */
+            margin-left: 10px;
+        }
+
+        /* ألوان الأزرار والحدود */
+        .pricing-card .btn {
+            background-color: #fff;
+            color: var(--dark-gray); /* لون نص الزر الافتراضي */
+            border: none;
+        }
+        .pricing-card .btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* صور الخلفيات لكل بطاقة */
+        .card-basic {
+            background-image: url('https://explore.rehlat.ae/static/media/blogs/images/undefined/1%D8%AD%D8%AF%D9%8A%D9%82%D8%A9_%D9%83%D9%8A%D9%88%D9%83%D9%8A%D9%86%D9%87%D9%88%D9%81%D8%8C_%D9%87%D9%88%D9%84%D9%86%D8%AF%D8%A7.webp');
+        }
+        .card-pro {
+            background-image: url('https://explore.rehlat.ae/static/media/blogs/images/undefined/6_%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%A6%D9%82_%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%D8%8C_%D9%83%D9%8A%D9%88%D8%8C_%D9%84%D9%86%D8%AF%D9%86%D8%8C_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9.webp');
+        }
+        .card-ultimate {
+            background-image: url('data:image/jpeg;base64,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');
+        }
+        
+        /* التذييل */
+        .footer {
+            background-color: var(--dark-green);
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: var(--light-green);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top" data-aos="fade-down">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="#hero" class="logo-link d-flex align-items-center">
+                    <img src="https://viewsnature.wordpress.com/wp-content/uploads/2013/01/3793304268_76c9af34a5_o.jpg" alt="Logo" class="me-2" style="height: 30px;">
+                    <span class="fs-4 fw-bold text-success">Botanical Haven</span>
+                </a>
+                <p class="mb-0 text-muted">​Your Green Dream Awaits</p>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#hero">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about-us">عن الشركة</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">الصفحات</a>
+                        <ul class="dropdown-menu" aria-labelledby="pagesDropdown">
+                            <li><a class="dropdown-item" href="#pricing">الأسعار</a></li>
+                            <li><a class="dropdown-item" href="#">فريق العمل</a></li>
+                            <li><a class="dropdown-item" href="#">الأسئلة الشائعة</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="store.html">المتجر</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">أخبار</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#" class="text-success me-3"><i class="fas fa-search"></i></a>
+                    <a href="#pricing" class="btn btn-outline-success">ابدأ الآن <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero-section text-end" data-aos="fade-up">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 order-md-2" data-aos="fade-right">
+                    <img src="8_____________________________________________.webp" alt="سيدة تحمل نباتات" class="img-fluid">
+                </div>
+                <div class="col-md-6 order-md-1" data-aos="fade-left">
+                    <h1 class="display-4 fw-bold mb-3">أهمية خدمة تنسيق الحدائق</h1>
+                    <p class="lead mb-4">نحن نقدم خدمة تنسيق حدائق احترافية ومتميزة تناسب كل احتياجاتك، مصممة بأحدث التقنيات وبأعلى معايير الجودة.</p>
+                    <a href="#pricing" class="btn btn-success btn-lg me-3">احصل على عرض سعر</a>
+                    <a href="mailto:info@garlon.com" class="btn btn-outline-dark btn-lg">تواصل الآن</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about-us" class="about-us py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 order-md-2" data-aos="fade-right">
+                    <img src="3___________________________________.webp" class="img-fluid rounded" alt="About Us">
+                </div>
+                <div class="col-md-6 order-md-1" data-aos="fade-left">
+                    <h2 class="section-title">عن شركتنا</h2>
+                    <h3 class="section-subtitle">نقدم خدمات تنسيق حدائق احترافية</h3>
+                    <p>نقدم خدمة تنسيق حدائق احترافية، لدينا أكثر من 26 عامًا من الخبرة في هذا المجال. نعمل على تقديم أفضل التصميمات التي تناسب أذواق العملاء.</p>
+                    <div class="row mt-4">
+                        <div class="col-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-leaf fa-2x text-success me-3"></i>
+                                <div>
+                                    <h5>جودة عالية</h5>
+                                    <p class="text-muted">نحن في Garlon نضمن جودة العمل.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-user-tie fa-2x text-success me-3"></i>
+                                <div>
+                                    <h5>خبراء في المجال</h5>
+                                    <p class="text-muted">لدينا فريق من الخبراء في تنسيق الحدائق.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-4" data-aos="fade-up" data-aos-delay="300">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-file-alt fa-2x text-success me-3"></i>
+                                <div>
+                                    <h5>خطط واضحة</h5>
+                                    <p class="text-muted">نناقش كل الخطط مع العملاء.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-4" data-aos="fade-up" data-aos-delay="400">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-toolbox fa-2x text-success me-3"></i>
+                                <div>
+                                    <h5>دعم فني</h5>
+                                    <p class="text-muted">نقدم دعمًا فنيًا لجميع أعمالنا.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">أفضل خدماتنا</h2>
+            <h3 class="section-subtitle text-center mb-5">خدمات تنسيق الحدائق لعملائنا</h3>
+            <div id="serviceCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-4">
+                            <div class="col-md-4" data-aos="fade-up">
+                                <div class="card service-card">
+                                    <img src="5_____________________________________.webp" class="card-img-top" alt="...">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">زراعة وتجهيز</h5>
+                                        <p class="card-text text-muted">نقدم خدمات زراعة النباتات وتجهيز التربة.</p>
+                                        <a href="#" class="btn btn-sm btn-outline-success mt-2">اقرأ المزيد <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                                <div class="card service-card">
+                                    <img src="4___________________________________________________.webp" class="card-img-top" alt="...">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">صيانة دورية</h5>
+                                        <p class="card-text text-muted">خدمات صيانة منتظمة للحفاظ على جمال حديقتك.</p>
+                                        <a href="#" class="btn btn-sm btn-outline-success mt-2">اقرأ المزيد <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                                <div class="card service-card">
+                                    <img src="2___________________.webp" class="card-img-top" alt="...">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">قص وتشكيل</h5>
+                                        <p class="card-text text-muted">قص الأشجار والنباتات وتشكيلها بشكل فني.</p>
+                                        <a href="#" class="btn btn-sm btn-outline-success mt-2">اقرأ المزيد <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing py-5">
+        <div class="container">
+            <h2 class="section-title text-center">باقات الأسعار</h2>
+            <h3 class="section-subtitle text-center mb-5">اختر الباقة المناسبة لك</h3>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                
+                <div class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100 text-center pricing-card card-basic">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">باقة الأساسي</h5>
+                            <p class="mb-4">للمساحات الصغيرة</p>
+                            <div class="price mb-4">
+                                <span class="d-block">$199</span>
+                                <span class="fs-6">/شهرياً</span>
+                            </div>
+                            <ul class="features text-end p-0">
+                                <li><i class="fas fa-check"></i> تصميم أساسي للحديقة</li>
+                                <li><i class="fas fa-check"></i> زراعة نباتات عادية</li>
+                                <li><i class="fas fa-check"></i> صيانة مرة واحدة شهرياً</li>
+                                <li class="text-muted" style="color: rgba(255, 255, 255, 0.7) !important;"><i class="fas fa-times" style="color: rgba(255, 255, 255, 0.7) !important;"></i> دعم فني على مدار الساعة</li>
+                                <li class="text-muted" style="color: rgba(255, 255, 255, 0.7) !important;"><i class="fas fa-times" style="color: rgba(255, 255, 255, 0.7) !important;"></i> خصم على المنتجات</li>
+                            </ul>
+                            <a href="#" class="btn mt-3 w-100">ابدأ الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100 text-center pricing-card card-pro">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">باقة الاحترافي</h5>
+                            <p class="mb-4">للمساحات المتوسطة</p>
+                            <div class="price mb-4">
+                                <span class="d-block">$499</span>
+                                <span class="fs-6">/شهرياً</span>
+                            </div>
+                            <ul class="features text-end p-0">
+                                <li><i class="fas fa-check"></i> تصميم احترافي للحديقة</li>
+                                <li><i class="fas fa-check"></i> زراعة نباتات نادرة</li>
+                                <li><i class="fas fa-check"></i> صيانة مرتين شهرياً</li>
+                                <li><i class="fas fa-check"></i> دعم فني على مدار الساعة</li>
+                                <li class="text-muted" style="color: rgba(255, 255, 255, 0.7) !important;"><i class="fas fa-times" style="color: rgba(255, 255, 255, 0.7) !important;"></i> خصم على المنتجات</li>
+                                
+                            </ul>
+                            <a href="#" class="btn mt-3 w-100">ابدأ الآن</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card h-100 text-center pricing-card card-ultimate">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">باقة الممتاز</h5>
+                            <p class="mb-4">للمساحات الكبيرة</p>
+                            <div class="price mb-4">
+                                <span class="d-block">$899</span>
+                                <span class="fs-6">/شهرياً</span>
+                            </div>
+                            <ul class="features text-end p-0">
+                                <li><i class="fas fa-check"></i> تصميم متكامل للحديقة</li>
+                                <li><i class="fas fa-check"></i> زراعة نباتات وشجيرات فريدة</li>
+                                <li><i class="fas fa-check"></i> صيانة أسبوعية</li>
+                                <li><i class="fas fa-check"></i> دعم فني على مدار الساعة</li>
+                                <li><i class="fas fa-check"></i> خصم على المنتجات</li>
+                            </ul>
+                            <a href="#" class="btn mt-3 w-100">ابدأ الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <button id="discountBtn" class="btn btn-success btn-lg">احصل على خصم خاص الآن!</button>
+            </div>
+            
+        </div>
+    </section>
+    <footer class="footer py-5 text-white" data-aos="fade-up">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Garlon</h5>
+                    <p>نقدم أفضل خدمات تنسيق الحدائق الاحترافية.</p>
+                </div>
+                <div class="col-md-2">
+                    <h6>روابط سريعة</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">الخدمات</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">المدونة</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>الروابط</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">عن الشركة</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6>تابعنا</h6>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">© 2025 RAWDA BASEM.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // JavaScript Functions
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-in-out',
+                once: true
+            });
+
+            // DOM manipulation for the special discount button
+            const discountBtn = document.getElementById('discountBtn');
+            if (discountBtn) {
+                discountBtn.addEventListener('click', () => {
+                    // Add an animation class from Animate.css
+                    discountBtn.classList.add('animate_animated', 'animate_pulse');
+
+                    // Remove the class after the animation ends to allow it to be replayed
+                    discountBtn.addEventListener('animationend', () => {
+                        discountBtn.classList.remove('animate_animated', 'animate_pulse');
+                    });
+                    
+                    // Show a message to the user
+                    alert('تهانينا! لقد حصلت على خصم خاص. تواصل معنا الآن للاستفادة من العرض.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
